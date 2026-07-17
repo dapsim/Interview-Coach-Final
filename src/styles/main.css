@@ -1,0 +1,299 @@
+/* Base44 CSS variables & Dark professional theme definition */
+:root {
+  --bg-color: #1a1d23;
+  --card-bg: #252932;
+  --primary-accent: #4a9eff;
+  --secondary-accent: #4caf50;
+  --warning-accent: #ffeb3b;
+  --error-accent: #f44336;
+  --text-color: #e0e0e0;
+  --text-muted: #8b8b8b;
+  --border-color: #3a3f4b;
+  --border-radius: 8px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  padding: var(--spacing-lg);
+}
+
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header styling */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.header h1 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* Status Indicators */
+.status-indicator {
+  display: flex;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 500;
+  background-color: rgba(76, 175, 80, 0.1);
+  color: var(--secondary-accent);
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(76, 175, 80, 0.2);
+}
+
+.status-indicator::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: var(--secondary-accent);
+  border-radius: 50%;
+  margin-right: var(--spacing-sm);
+}
+
+/* Dashboard Grid */
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: var(--spacing-lg);
+}
+
+/* Panel Containers */
+.setup-panel, .interview-panel, .assessment-panel, .history-panel {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+h2 {
+  font-size: 1.2rem;
+  color: #ffffff;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: var(--spacing-sm);
+}
+
+/* Mode Cards */
+.mode-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.mode-card {
+  padding: var(--spacing-md);
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.mode-card:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: var(--primary-accent);
+}
+
+.mode-card.active {
+  border-color: var(--primary-accent);
+  background-color: rgba(74, 158, 255, 0.05);
+}
+
+.mode-card h3 {
+  font-size: 1rem;
+  margin-bottom: 4px;
+  color: #ffffff;
+}
+
+.mode-card p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: var(--border-radius);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  text-align: center;
+}
+
+.btn-primary {
+  background-color: var(--primary-accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: #388be6;
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+/* Interview Panel & Transcript Area (Focus of UI) */
+.interview-panel {
+  grid-column: span 2;
+  min-height: 350px;
+}
+
+.transcript-area {
+  flex-grow: 1;
+  max-height: 400px;
+  overflow-y: auto;
+  padding: var(--spacing-md);
+  background-color: rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.transcript-entry {
+  padding: var(--spacing-md);
+  background-color: rgba(255, 255, 255, 0.01);
+  border-radius: 4px;
+}
+
+.transcript-entry .speaker {
+  font-weight: bold;
+  font-size: 0.85rem;
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* Subtle accent border coloring per speaker rules */
+.transcript-entry.interviewer {
+  border-left: 4px solid var(--primary-accent);
+}
+
+.transcript-entry.interviewer .speaker {
+  color: var(--primary-accent);
+}
+
+.transcript-entry.candidate {
+  border-left: 4px solid var(--secondary-accent);
+}
+
+.transcript-entry.candidate .speaker {
+  color: var(--secondary-accent);
+}
+
+.transcript-entry p {
+  font-size: 0.95rem;
+  color: var(--text-color);
+}
+
+/* Assessment Panel & Score Bars */
+.score-bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.score-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.score-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.score-bar-bg {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  height: 10px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.score-bar {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+/* Color based on score constraints */
+.score-green {
+  background-color: var(--secondary-accent);
+}
+
+.score-yellow {
+  background-color: #ffb300; /* Yellow for 4-6 range */
+}
+
+.score-red {
+  background-color: var(--error-accent);
+}
+
+/* History Panel */
+.history-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.history-list li {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  padding: 8px 12px;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+}
+
+/* Mobile responsive media queries */
+@media (max-width: 768px) {
+  body {
+    padding: var(--spacing-md);
+  }
+
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .interview-panel {
+    grid-column: span 1;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+  }
+}
